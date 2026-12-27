@@ -1,0 +1,116 @@
+<!--Ordek587-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google" content="notranslate">
+    <title>Ordek587's Website</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="shortcut icon" href="assets/Ordek587.png" type="image/x-icon">
+</head>
+<body>
+    <div class="board">
+        <div class="headerdiv">
+            <header>
+                <a class="headera" href="index.html">
+                    <img class="headerimg" src="assets/Ordek587.png" alt="Ordek587">
+                    <div class="headertxt">
+                        <p class="headerp1">Ordek587</p>
+                        <span class="headerline"></span>
+                        <p class="headerp2">official website</p>
+                    </div>
+                </a>
+            </header>
+        </div>
+        <main id="content">
+            <p class="hello">👋 Welcome!</p>
+            <p class="text">
+                I'm <strong>Ordek587</strong> - a software developer and animator.
+                I have <span id="subscribers">...</span> subscribers on
+                <a class="text" href="https://www.youtube.com/@Ordek_587">YouTube</a>.
+                I enjoy exploring technology, creating things and learning something new.
+            </p>
+            <p class="sectiontitle">💻 What I do</p>
+            <ul class="text">
+                <li>⌨️ I develop software and experiment with programming languages.</li>
+                <li>🎬 I create animations and videos.</li>
+                <li>🖥️ I'm interested in operating systems and computer hardware.</li>
+                <li>⚙️ I experiment with different technologies and ideas.</li>
+            </ul>
+            <p class="sectiontitle">✨ What I enjoy</p>
+            <ul class="text">
+                <li>💡 Technology</li>
+                <li>🎞️ Animation</li>
+                <li>🎨 Drawing</li>
+                <li>💻 Software Development</li>
+                <li>🖥️ Operating Systems</li>
+            </ul>
+            <p class="sectiontitle">👥 Our Team</p>
+            <ul class="text">
+                <li>
+                    👨‍💻 <strong>Ordek587</strong> -
+                    Founder & Developer
+                    (<a class="text" href="https://github.com/FakeTeamsTR/">GitHub</a>)
+                </li>
+                <li>
+                    💻 <strong>LimonKafa687</strong> -
+                    Co-Founder & Developer
+                    (<a class="text" href="https://github.com/limonkafa687">GitHub</a>)
+                </li>
+            </ul>
+            <p class="text">
+                We work together as an independent development team at
+                <a class="text" href="https://github.com/Limdek-Studios/">Limdek Studios</a>.
+            </p>
+            <p class="sectiontitle">🌐 Want to learn more?</p>
+            <p class="text">
+                Feel free to explore my
+                <a class="text" href="https://github.com/FakeTeamsTR/">GitHub profile</a>
+                and follow my work!
+            </p>
+        </main>
+        <footer>
+            <p class="footertext">© 2026 <a href="https://github.com/Limdek-Studios/">Limdek Studios</a>. All projects are open source.</p>
+        </footer>
+    </div>
+
+    <script>
+        const API_KEY = "AIzaSyBPj0xmk9uxmI1BlERcXKYO9UlvRhGayrA";
+        const CHANNEL_HANDLE = "@Ordek_587";
+
+        async function updateSubscribers() {
+            const element = document.getElementById("subscribers");
+
+            try {
+                const response = await fetch(
+                    `https://www.googleapis.com/youtube/v3/channels?part=statistics&forHandle=${encodeURIComponent(CHANNEL_HANDLE)}&key=${API_KEY}`
+                );
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    console.error("YouTube API details:", error);
+                    throw new Error("YouTube API request failed");
+                }
+
+                const data = await response.json();
+
+                if (!data.items || data.items.length === 0) {
+                    throw new Error("Channel not found");
+                }
+
+                element.textContent = Number(
+                    data.items[0].statistics.subscriberCount
+                ).toLocaleString("en-US");
+
+            } catch (error) {
+                console.error("Subscriber API:", error);
+                element.textContent = "unavailable";
+            }
+        }
+
+        updateSubscribers();
+        setInterval(updateSubscribers, 300000);
+    </script>
+</body>
+</html>

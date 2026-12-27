@@ -1,0 +1,163 @@
+/*Ordek587*/
+html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    width: 100%;
+}
+* {
+    box-sizing: border-box;
+}
+::selection {
+    background: rgba(255, 183, 77, 0.65);
+    color: #30200d;
+    text-shadow: 0 0 0.4rem rgba(255, 255, 255, 0.35);
+}
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #e9a23b, #c47b19, #995510);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    align-items: center;
+}
+.board {
+    position: relative;
+    margin: clamp(0.5rem, 5vw, 5rem) 0;
+    height: auto;
+    width: 85%;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.10));
+    backdrop-filter: blur(7px) saturate(140%);
+    -webkit-backdrop-filter: blur(7px) saturate(140%);
+    border: 0.1rem solid rgba(255, 255, 255, 0.40);
+    border-radius: clamp(0.75rem, 3vw, 1rem);
+    box-shadow: 0 1px 2px rgba(255, 255, 255, 0.35) inset, 0 5px 20px rgba(0, 0, 0, 0.12);
+    padding: clamp(0.5rem, 5vw, 2rem);
+}
+.headerdiv {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    padding-bottom: 1rem;
+    border-bottom: 0.08rem solid rgba(255, 255, 255, 0.35);
+}
+.headera {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: clamp(0.5rem, 2vw, 1rem);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease;
+}
+.headera:hover {
+    transform: translateY(-0.1rem);
+}
+.headerimg {
+    width: clamp(2.5rem, 8vw, 5rem);
+    height: auto;
+    flex-shrink: 0;
+}
+.headertxt {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    min-width: 0;
+    gap: 0.2rem;
+}
+.headerp1, .headerp2 {
+    margin: 0;
+    line-height: 1.2;
+}
+.headerp1 {
+    font-family: "Segoe UI", Verdana, sans-serif;
+    font-size: clamp(1rem, 3vw, 2rem);
+    color: #303030;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+.headerline {
+    display: block;
+    width: 100%;
+    height: 0.08rem;
+    background: linear-gradient(90deg, transparent, rgba(80, 55, 25, 0.55), transparent);
+}
+.headerp2 {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: clamp(0.7rem, 2vw, 1rem);
+    color: #555555;
+}
+img.headerimg {
+    border-radius: 25%;
+    overflow: hidden;
+}
+.hello {
+    font-family: "Segoe UI", Verdana, sans-serif;
+    font-size: clamp(1.8rem, 5vw, 2.3rem);
+    font-weight: 600;
+    color: #303030;
+    margin: 1.5rem 0 0.75rem 0;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.35);
+}
+.text {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    font-weight: 400;
+    line-height: 1.6;
+    color: #303030;
+    text-decoration: none;
+}
+.text a, a.text {
+    display: inline-block;
+    color: #7040c9;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: rgba(112, 64, 201, 0.4);
+    text-underline-offset: 0.15rem;
+    transition: transform 0.15s ease, color 0.15s ease, text-shadow 0.15s ease;
+}
+.text a:hover, a.text:hover {
+    color: #5425a8;
+    text-shadow: 0 0 0.5rem rgba(112, 64, 201, 0.25);
+    transform: scale(1.08);
+}
+.text a:active, a.text:active {
+    color: #3f197f;
+    transform: scale(0.94);
+    text-shadow: none;
+}
+.sectiontitle {
+    font-family: "Segoe UI", Verdana, sans-serif;
+    font-size: clamp(1.3rem, 3vw, 1.7rem);
+    font-weight: 600;
+    color: #303030;
+    margin: 1.5rem 0 0.5rem 0;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+ul.text {
+    padding-left: 1.5rem;
+}
+ul.text li {
+    margin-bottom: 0.4rem;
+    transition: transform 0.15s ease;
+}
+ul.text li:hover {
+    transform: translateX(0.25rem);
+}
+.footertext {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 0.85rem;
+    color: #555555;
+    text-align: center;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 0.08rem solid rgba(255, 255, 255, 0.30);
+}
+@media (max-width: 600px) {
+    .board {
+        width: 85%;
+    }
+}
